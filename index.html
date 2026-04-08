@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Webmapp — App in pubblicazione</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-strong: rgba(255, 255, 255, 0.1);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+        --muted-2: rgba(255, 255, 255, 0.6);
+        --ring: rgba(255, 255, 255, 0.14);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+        --radius: 20px;
+        --max: 1100px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(1200px 700px at 10% 10%, rgba(255, 106, 77, 0.25), transparent 55%),
+          radial-gradient(900px 650px at 90% 35%, rgba(72, 118, 255, 0.25), transparent 55%),
+          radial-gradient(900px 650px at 40% 110%, rgba(84, 227, 167, 0.18), transparent 55%),
+          var(--bg);
+        line-height: 1.45;
+      }
+
+      .page {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 24px 18px;
+      }
+
+      header {
+        padding-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+      }
+
+      .logo img {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+
+      .hero {
+        margin-top: 18px;
+        border-radius: calc(var(--radius) + 6px);
+        border: 1px solid var(--ring);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 22px;
+        padding: 26px;
+        align-items: center;
+      }
+
+      h1 {
+        font-size: clamp(28px, 4.4vw, 44px);
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+        line-height: 1.05;
+      }
+
+      .lede {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: clamp(15px, 2.2vw, 18px);
+        max-width: 60ch;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--ring);
+        background: rgba(0, 0, 0, 0.18);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 50%),
+          linear-gradient(180deg, rgba(255, 196, 0, 1), rgba(255, 106, 0, 1));
+        box-shadow: 0 0 0 4px rgba(255, 196, 0, 0.14);
+      }
+
+      .badges {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--ring);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .badge img {
+        height: 34px;
+        width: auto;
+        display: block;
+        filter: saturate(1.05) contrast(1.05);
+      }
+
+      .phone {
+        display: grid;
+        place-items: center;
+        padding: 10px;
+      }
+
+      .phone figure {
+        margin: 0;
+        width: min(360px, 100%);
+      }
+
+      .phone img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 26px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      .below {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        border-radius: var(--radius);
+        border: 1px solid var(--ring);
+        background: rgba(255, 255, 255, 0.045);
+        padding: 14px 14px 16px;
+      }
+
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted-2);
+        font-size: 13.5px;
+      }
+
+      footer {
+        margin-top: auto;
+        padding-top: 18px;
+      }
+
+      .footer-inner {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 18px 0 10px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 13px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .footer-grid div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: baseline;
+      }
+
+      .label {
+        color: rgba(255, 255, 255, 0.78);
+        font-weight: 600;
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        .below {
+          grid-template-columns: 1fr;
+        }
+
+        .badge img {
+          height: 32px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="wrap">
+        <header aria-label="Intestazione">
+          <div class="logo" aria-label="Webmapp">
+            <img src="logo-orizzontale-webmapp.png" alt="Webmapp" />
+          </div>
+        </header>
+
+        <main class="hero" aria-label="Landing">
+          <div class="hero-inner">
+            <section aria-label="Messaggio principale">
+              <div class="status" aria-label="Stato pubblicazione">
+                <span class="dot" aria-hidden="true"></span>
+                App in pubblicazione — in attesa di approvazione dagli store
+              </div>
+
+              <h1>Stiamo arrivando.</h1>
+              <p class="lede">
+                La nuova app è attualmente in fase di pubblicazione ed è in attesa di approvazione da parte
+                degli store. Grazie per la pazienza: sarà disponibile a breve.
+              </p>
+
+              <div class="badges" aria-label="Store badge (solo immagine)">
+                <div class="badge" aria-label="Apple App Store (badge)">
+                  <img src="download-on-the-app-store-apple-logo-150x150.png" alt="Badge App Store" />
+                </div>
+                <div class="badge" aria-label="Google Play (badge)">
+                  <img src="google-play-badge-logo-svgrepo-com-150x150.png" alt="Badge Google Play" />
+                </div>
+              </div>
+            </section>
+
+            <aside class="phone" aria-label="Anteprima app">
+              <figure>
+                <img src="immagine_app_telefono.png" alt="Anteprima dell'app su smartphone" />
+              </figure>
+            </aside>
+          </div>
+        </main>
+
+        <section class="below" aria-label="Dettagli">
+          <div class="card">
+            <h2>Pubblicazione in corso</h2>
+            <p>
+              Stiamo completando gli ultimi passaggi richiesti dalle piattaforme per la distribuzione sugli store.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Disponibilità a breve</h2>
+            <p>Appena approvata, l’app sarà disponibile per il download su iOS e Android.</p>
+          </div>
+          <div class="card">
+            <h2>Grazie</h2>
+            <p>Grazie per l’interesse e per l’attesa: stiamo lavorando per rilasciare una versione stabile e completa.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer aria-label="Footer">
+        <div class="wrap footer-inner">
+          <div class="footer-grid">
+            <div><span class="label">©</span><span>Webmapp S.r.l.</span></div>
+            <div><span class="label">Sede</span><span>Via A. Cei, 2 – 56123 Pisa</span></div>
+            <div><span class="label">E-Mail</span><span>info@webmapp.it</span></div>
+            <div>
+              <span class="label">Dati</span>
+              <span>Capitale Sociale € 10.000,00 – P.Iva e CF 02266770508</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+
